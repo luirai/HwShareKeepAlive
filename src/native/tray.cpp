@@ -224,7 +224,8 @@ int Run(HINSTANCE module) {
     WNDCLASSW wc{};
     wc.hInstance = module;
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
-    wc.hIcon = LoadIconW(nullptr, IDI_INFORMATION);
+    wc.hIcon = LoadIconW(module, MAKEINTRESOURCEW(101));
+    if (!wc.hIcon) return 1;
     wc.lpszClassName = logClass;
     wc.lpfnWndProc = LogProc;
     if (!RegisterClassW(&wc)) return 1;
@@ -235,7 +236,7 @@ int Run(HINSTANCE module) {
                            nullptr, nullptr, module, nullptr);
     if (!tray) return 1;
     InitLog(tray);
-    Log(L"准备启动 v1.0.0 pid=%lu", GetCurrentProcessId());
+    Log(L"准备启动 v1.0.1 pid=%lu", GetCurrentProcessId());
     paused = ReadPause();
     taskbarCreated = RegisterWindowMessageW(L"TaskbarCreated");
     icon.cbSize = sizeof(icon);

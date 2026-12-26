@@ -13,7 +13,7 @@ call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -no_logo -arch=x64 -host_arch=x64 || 
 pushd "%OUT%" || exit /b 1
 set "FLAGS=/nologo /std:c++20 /permissive- /W4 /WX /utf-8 /MT /O1 /Gw /guard:cf /DUNICODE /D_UNICODE /DNOMINMAX /DWIN32_LEAN_AND_MEAN /D_WIN32_WINNT=0x0A00"
 set "LD=/INCREMENTAL:NO /OPT:REF,ICF /DYNAMICBASE /NXCOMPAT /HIGHENTROPYVA /CETCOMPAT /guard:cf"
-rc /nologo /fo version.res "%SRC%version.rc" || goto fail
+rc /nologo /i "%SRC%." /fo version.res "%SRC%version.rc" || goto fail
 cl %FLAGS% /I"%SRC%." "%ROOT%\tests\policy_tests.cpp" "%SRC%platform.cpp" advapi32.lib user32.lib /Fe:policy_tests.exe /link %LD% || goto fail
 policy_tests.exe || goto fail
 cl %FLAGS% /DKEEPER_TEST /I"%SRC%." "%ROOT%\tests\monitor_tests.cpp" "%SRC%monitor.cpp" user32.lib advapi32.lib /Fe:monitor_tests.exe /link %LD% || goto fail
