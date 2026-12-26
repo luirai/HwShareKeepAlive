@@ -1,0 +1,12 @@
+/_wip/
+/artifacts/
+/_data/
+/install.ps1
+/.vs/
+*.log
+*.log.1
+*.exe
+*.obj
+*.pdb
+*.res
+*.user
